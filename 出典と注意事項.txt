@@ -1,0 +1,10 @@
+4D TAXI Ver.5.0 試験版第7版 — データ出典・利用条件
+確認日：2026年12月23日
+出典：政府統計の総合窓口（e-Stat）令和2年国勢調査 町丁・字等境界データ https://www.e-stat.go.jp/gis
+出典：デジタル庁 アドレス・ベース・レジストリ 全国町字マスター https://dataset.address-br.digital.go.jp/
+加工主体：4D TAXI。境界データのJSON変換・圧縮、町名照合・表記加工、地域索引作成を実施。政府の公式住所判定サービスではありません。
+利用規約：https://www.e-stat.go.jp/terms-of-use
+統計GIS：https://www.e-stat.go.jp/gis-terms
+町字マスター：https://www.digital.go.jp/policies/base_registry_address_tos （原則PDL1.0）
+品質上の注意：https://www.e-stat.go.jp/help/data-definition-information/download
+統計境界は実際の住所境界と異なる場合があります。第三者権利・個別条件は別途確認が必要です。測位結果は利用者が確認・訂正してください。
