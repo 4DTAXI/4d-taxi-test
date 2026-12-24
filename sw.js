@@ -1,5 +1,6 @@
-const CACHE='4dtaxi-shell-candidate17-test';
 const ROOT=new URL('./',self.location.href).href;
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./index.html','./icon.png'])).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('4dtaxi-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==self.location.origin)return;if(r.mode==='navigate'&&(u.href===ROOT||u.href===ROOT+'index.html')){e.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));}else if(u.href===ROOT+'icon.png'){e.respondWith(caches.open(CACHE).then(c=>c.match(r)).then(v=>v||fetch(r)));}});
+const PREFIX='4dtaxi-shell-'+ROOT+'-';
+const CACHE='4dtaxi-shell-candidate18-test';
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./index.html','./icon.png','./data/region-grid.json'])).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==self.location.origin)return;const nav=r.mode==='navigate'&&(u.pathname===new URL(ROOT).pathname||u.pathname===new URL('index.html',ROOT).pathname);const asset=['icon.png','data/region-grid.json'].some(p=>u.href===new URL(p,ROOT).href);if(nav||asset)e.respondWith(caches.open(CACHE).then(async c=>{const saved=await c.match(nav?'./index.html':r);if(saved)return saved;return fetch(r)}));});
